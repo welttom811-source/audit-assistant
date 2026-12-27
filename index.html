@@ -226,22 +226,66 @@ footer{padding:50px 0 36px;margin-top:60px;border-top:1px solid var(--line)}
   .card{min-height:auto}
 }
 
+
+/* 页面补充样式（常见问题 / 校验 / 更新日志 / 许可）：仅新增，不改原有类 */
+.faq{display:grid;gap:10px;margin-top:26px}
+.faq details{border:1px solid rgba(0,0,0,.10);border-radius:12px;background:rgba(255,255,255,.72);padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:600;font-size:15px;display:flex;gap:12px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"＋";opacity:.45;font-weight:400;flex:0 0 auto}
+.faq details[open] summary::before{content:"－"}
+.faq .faq-a{padding:0 0 16px;font-size:14px;line-height:1.85;opacity:.82;max-width:74ch}
+.faq details[open]{background:#fff}
+.vgrid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:26px}
+@media(min-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+.vcard{border:1px solid rgba(0,0,0,.10);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.72)}
+.vcard h4{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
+.cmdline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.cmdline code{flex:1 1 240px;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all;background:rgba(0,0,0,.045);border-radius:8px;padding:9px 11px}
+.copy{border:1px solid rgba(0,0,0,.16);background:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer}
+.copy:hover{border-color:rgba(0,0,0,.42)}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{font-size:13.5px;line-height:1.8;opacity:.84;margin:4px 0}
+.log{display:grid;gap:16px;margin-top:26px}
+.log-item{display:grid;gap:6px;border-left:2px solid rgba(0,0,0,.14);padding:2px 0 2px 18px}
+.log-item b{font-size:15px}
+.log-item .d{font-size:12px;opacity:.55;margin-left:8px;font-weight:400}
+.log-item p{margin:2px 0 0;font-size:13.5px;line-height:1.85;opacity:.84;max-width:80ch}
+.lic{width:100%;border-collapse:collapse;margin-top:22px;font-size:13px}
+.lic th,.lic td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(0,0,0,.09);vertical-align:top}
+.lic th{font-size:12px;letter-spacing:.06em;opacity:.6;font-weight:600;white-space:nowrap}
+.lic td:first-child{font-weight:600}
+.lic td:nth-child(3){opacity:.72}
+.lic caption{caption-side:top;text-align:left;font-size:12.5px;opacity:.62;padding-bottom:10px}
+.foot-note{display:block;margin-top:9px;font-size:11.5px;line-height:1.75;opacity:.62;max-width:96ch}
 </style>
 
 <script>
 // 站点配置：部署后只需改这里
 window.SITE_CONFIG = {
   version: "v0.43",
-  fileName: "审计小助手_v0.43_安装包.exe",
+  fileName: "审计小助手_v0.43_脱敏版.exe",
   size: "472 MB",
-  updated: "2026-12-26",
-  sha256: "47cbc4b6c9094538c593f0f63828732758ae5fab2925fb6cb2f7d24b6241c6d6",
-  downloadUrl: "https://pan.baidu.com/s/1PLoyMG1kFdxA63Vs-4w2og",          // 百度网盘分享地址
-  baiduCode: "5t6f"             // 百度网盘提取码
+  updated: "2026-12-27",
+  sha256: "801be84563ab19e44a2af534cbbf32eaa236a9713ff6aed22a30b517406dbaf5",
+  quarkExe: "https://pan.quark.cn/s/22a4d770f314",
+  quarkZip: "https://pan.quark.cn/s/f982cba50d65",
+  email: "1582712668@qq.com"
 };
 
 </script>
 
+<meta name="keywords" content="审计小助手,审计底稿,底稿检查,抽凭,拍凭核对,OCR,新纪元取数,Excel 写回,本地工具">
+<meta name="author" content="审计小助手（独立开发者）">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="审计小助手">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="审计小助手 v0.43 — 本地审计底稿辅助工具">
+<meta name="twitter:description" content="底稿检查、Excel 写回、账套取数、抽凭影像 OCR、拍凭核对，全部在本机完成。免费下载，无统计代码。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"审计小助手","alternateName":"Audit Assistant","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10 / Windows 11 (64-bit)","softwareVersion":"0.43","datePublished":"2026-12-25","dateModified":"2026-12-27","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"本地运行的审计底稿辅助工具：底稿检查、Excel 写回、账套取数、抽凭影像 OCR、拍凭核对，可选接入自己的模型 Key 做 AI 复核。","publisher":{"@type":"Organization","name":"审计小助手（独立开发者）","email":"1582712668@qq.com"}}
+</script>
 </head>
 
 <body>
@@ -266,7 +310,7 @@ window.SITE_CONFIG = {
 
       <a href="#download">下载</a>
 
-      <a href="#boundary" class="hide-m">边界</a>
+      <a href="#changelog" class="hide-m">更新</a>      <a href="#faq" class="hide-m">问答</a>      <a href="#boundary" class="hide-m">边界</a>
 
       <a href="#download" class="nav-cta">下载 <span aria-hidden="true">↗</span></a>
 
@@ -504,7 +548,11 @@ window.SITE_CONFIG = {
 
           <p>离线功能开箱可用。AI 复核需要你在“设置 / API”里填入自己的模型 Key；不填也能正常做检查、取数、OCR 与核对。</p>
 
-          <a class="btn btn-primary" id="downloadBtn" href="#download">从百度网盘下载 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" id="downloadBtn" href="#download">从夸克网盘下载 <span aria-hidden="true">↗</span></a>
+          <div class="code-line" style="margin-top:14px">
+            <a class="alt" id="emailBtn" href="mailto:1582712668@qq.com" style="margin-top:0">邮件索取安装包 <span aria-hidden="true">↗</span></a>
+            <a class="alt" id="sourceBtn" href="#download" style="margin-top:0">脱敏源码包，夸克 <span aria-hidden="true">↗</span></a>
+          </div>
 
           <a class="alt" id="mirrorHint" href="#boundary">使用前请先阅读边界与免责声明</a>
 
@@ -534,7 +582,7 @@ window.SITE_CONFIG = {
 
               <li><span class="n">01</span><span>下载并运行安装包。程序未做代码签名，SmartScreen 提示时选“更多信息 → 仍要运行”。</span></li>
 
-              <li><span class="n">02</span><span>选择安装位置（默认 <span class="mono">F:\做账\审计小助手</span>），按提示完成安装。</span></li>
+              <li><span class="n">02</span><span>选择安装位置（默认目录可自行修改），按提示完成安装。</span></li>
 
               <li><span class="n">03</span><span>打开软件，选择底稿文件夹开始检查；需要 AI 复核时，再到“设置 / API”填 Key。</span></li>
 
@@ -548,18 +596,19 @@ window.SITE_CONFIG = {
 
             <h4>下载信息</h4>
 
-            <div class="hint" style="margin-top:0">百度网盘提取码：</div>
+            <div class="hint" style="margin-top:0">夸克链接免提取码；无法使用夸克时请邮件索取：</div>
 
             <div class="code-line">
 
-              <span class="pill"><span id="baiduCode">待更新</span><button type="button" id="copyCode">复制</button></span>
+              <span class="pill"><a href="mailto:1582712668@qq.com">1582712668@qq.com</a></span>
 
-              <span class="pill" id="baiduState">网盘链接准备中</span>
+              <span class="pill" id="dlState">夸克网盘</span>
 
             </div>
 
-            <div class="hint">如果网盘链接失效，请稍后再试或联系分享者。安装包文件名：<span class="mono" id="fileName">审计小助手_v0.43_安装包.exe</span></div>
+            <div class="hint">下载需用自己的夸克账号登录（网盘平台规则，不是本站限制）。安装包文件名：<span class="mono" id="fileName">审计小助手_v0.43_脱敏版.exe</span></div>
 
+            <div class="hint">程序内默认编制人 / 复核人为虚构示例名，安装后请在“设置 / API”里改成你自己的。</div>
             <span class="hash" id="shaLine"></span>
 
           </div>
@@ -642,20 +691,187 @@ window.SITE_CONFIG = {
 
   </section>
 
+
+
+  <section class="block extra alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">04 / 常见问题</div>
+          <h2>先把疑问<br>写在这里。</h2>
+        </div>
+        <p>不用私信问，答案都在页面上。</p>
+      </div>
+
+      <div class="faq">
+        <details><summary>需要联网吗？不联网能用吗？</summary><div class="faq-a">不需要联网就能用。底稿检查、Excel 写回、账套取数、抽凭影像 OCR、拍凭核对全部在本机完成。只有你主动点【AI 复核】时才会联网，发送的是页面上已经显示出来的摘要文本，接收方是你在“设置 / API”里自己填的那家模型服务。</div></details>
+        <details><summary>会不会把我的底稿、账套、凭证上传到别的地方？</summary><div class="faq-a">不会。程序没有内置任何上传通道，不带统计数据，也不使用第三方统计代码或 Cookie。检查引擎对底稿是只读的；需要写回时会明确让你选择目标文件。仍需提醒：AI 复核等于把内容交给第三方模型，涉密客户资料请先确认所在机构是否允许。</div></details>
+        <details><summary>安装包为什么有 472 MB 这么大？</summary><div class="faq-a">为了离线可用。包里内置中文 OCR 模型与推理引擎（RapidOCR + ONNX Runtime + PP-OCRv4 模型）以及 PDF 渲染引擎，不需要你另外安装 Python 或任何依赖。体积换的是“拷到内网机器也能直接跑”。</div></details>
+        <details><summary>SmartScreen 或杀毒软件报警怎么办？</summary><div class="faq-a">程序未做代码签名（签名证书需按年付费，本工具免费分发没有购买）。请只用本页给出的链接下载，下载后先按【校验与卸载】里的命令核对 SHA-256，与页面显示完全一致再运行；若仍被拦截，选择“更多信息 → 仍要运行”。换机器、换网络后提示概率会变，这是未签名程序的普遍现象。</div></details>
+        <details><summary>支持哪些系统？Mac 能用吗？</summary><div class="faq-a">只支持 Windows 10 / 11 64 位。没有 macOS 与 Linux 版本，因为功能依赖 Windows 上的 Excel 与本机文件路径行为。</div></details>
+        <details><summary>它会改我的底稿文件吗？</summary><div class="faq-a">检查、取数、OCR、拍凭核对都只读取，不改你的文件。属于写回的操作（填表、导出报告）只写你指定的位置；建议对手上的底稿先复制一份再用。任何红格与差异都必须回到原始底稿、账套、凭证人工核实。</div></details>
+        <details><summary>收费吗？有广告、订阅、内购吗？</summary><div class="faq-a">工具本身免费，没有广告、订阅和内购，也不限制底稿数量与文件大小。你自选的大模型（DeepSeek、千问、Kimi、智谱等）调用费用由对应服务商向你收取，与本工具无关。</div></details>
+        <details><summary>“脱敏源码包”是什么？里面有真实客户资料吗？</summary><div class="faq-a">是 v0.43 的源码压缩包（约 987 KB），供自行审阅代码。包内公司名、人名已替换为随机生成的虚构示例名，不含 API Key、配置文件、底稿样本、凭证影像与开发记录，也不含任何真实客户名称。</div></details>
+        <details><summary>下载要登录，提取码在哪里？</summary><div class="faq-a">夸克网盘链接无需提取码，但要用你自己的夸克账号登录后下载；无法使用夸克时请发邮件到 1582712668@qq.com 索取。这是网盘平台的规则，不是本站的限制。</div></details>
+        <details><summary>怎么反馈问题或提建议？</summary><div class="faq-a">发邮件到 1582712668@qq.com，写清版本号（当前 v0.43）、操作系统、操作步骤与现象即可，带截图更好。不保证修复时限，但会看。</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block extra" id="verify">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">05 / 校验与卸载</div>
+          <h2>下载完先核对<br>再运行。</h2>
+        </div>
+        <p>用 Windows 自带的 certutil 就能校验，不需要额外工具。</p>
+      </div>
+
+      <div class="vgrid">
+        <div class="vcard">
+          <h4>下载后先校验：Windows 自带命令</h4>
+          <div class="cmdline"><code id="cmdCertutil">certutil -hashfile "审计小助手_v0.43_脱敏版.exe" SHA256</code><button type="button" class="copy" data-copy="cmdCertutil">复制</button></div>
+          <div class="cmdline"><code id="cmdPwsh">Get-FileHash '审计小助手_v0.43_脱敏版.exe' -Algorithm SHA256</code><button type="button" class="copy" data-copy="cmdPwsh">复制</button></div>
+          <div class="hint" style="margin-top:10px">期望值（与安装包一致，由页面配置自动填入）：</div>
+          <div class="cmdline"><code id="shaFull">—</code><button type="button" class="copy" data-copy="shaFull">复制</button></div>
+          <div class="hint">输出是 64 位十六进制串，忽略大小写与空格后应与期望值逐字符相同。不一致就不要运行，并请邮件告知下载渠道与文件名。</div>
+        </div>
+        <div class="vcard">
+          <h4>安装要点</h4>
+          <ul class="tight">
+            <li>双击安装包，选择安装位置（默认目录可自行修改），按提示完成；安装后会创建桌面与开始菜单快捷方式。</li>
+            <li>安装包内不含任何 API Key、配置文件、客户底稿或凭证样本。</li>
+            <li>首次使用如需 AI 复核，在“设置 / API”里填你自己的 Key；不填也能做检查、取数、OCR 与核对。</li>
+            <li>程序内默认编制人 / 复核人是虚构示例名，请在“设置 / API”里改成你自己的。</li>
+          </ul>
+          <h4 style="margin-top:18px">卸载</h4>
+          <ul class="tight">
+            <li>删除安装目录，并手动删除桌面 / 开始菜单里的快捷方式即可。</li>
+            <li>你的底稿、账套与导出的报告都在自己的文件夹里，卸载不会删除它们，也不会自动上传。</li>
+            <li>程序不写系统注册表项、不加开机启动、不驻留后台服务。</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="block extra alt" id="changelog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">06 / 更新日志</div>
+          <h2>改了什么，<br>看得见。</h2>
+        </div>
+        <p>只写对使用有影响的变化。</p>
+      </div>
+
+      <div class="log">
+        <div class="log-item">
+          <b>v0.43 脱敏发布版<span class="d">2026-12-27</span></b>
+          <p>重新打包为“脱敏版”安装包（472.3 MB，校验值以本页【下载信息】为准）：包内不含 API Key、本地配置文件、底稿样本与界面截图；默认编制人 / 复核人改为虚构示例名；同步发布脱敏源码包（约 987 KB）。</p>
+        </div>
+        <div class="log-item">
+          <b>v0.43<span class="d">2026-12-25</span></b>
+          <p>新增【拍凭核对】：导入抽凭表 + 凭证影像 OCR，按“月份 + 凭证号 + 公司 + 金额”四要素比对，输出已拍 / 不一致 / 未拍 / 待核对 / 重复五态，另给“影像多拍（表外）”清单；可导出带填色与筛选的核对表 Excel。凭证 OCR 增加顶部“单位”识别，并参与同凭证多页合并。</p>
+        </div>
+        <div class="log-item">
+          <b>v0.42<span class="d">2026-12-25</span></b>
+          <p>设置页新增 API 供应商预设（DeepSeek / 千问 / Kimi / 智谱 / 自定义），切换时自动填 Base URL 与模型，支持显示或隐藏 Key；检查页新增【AI 复核全部】，只发送红格与警告摘要；接口错误改为中文提示。</p>
+        </div>
+        <div class="log-item">
+          <b>v0.41<span class="d">2026-12-25</span></b>
+          <p>新增底稿目录索引号与工作表尾部索引一致性检查：仅在名称相似时提示，隐藏表参与判定，外部证据 / 回函索引不误报。</p>
+        </div>
+        <div class="log-item">
+          <b>v0.40<span class="d">2026-12-25</span></b>
+          <p>新增期间一致性检查（表头截止日、会计期间与底稿目录年份比对）；检查结果支持双击定位与【打开所在文件夹】；抽凭 OCR 增加日期合法性校验与大写金额换算；导出报告的问题计数与界面口径统一。</p>
+        </div>
+        <div class="log-item">
+          <b>v0.39<span class="d">2026-12-25</span></b>
+          <p>新增算力档位（auto / low / medium / high）与【开源项目与出处】页；新纪元取数可隐藏全零行；检查列表与详情补齐失效链接、外部引用与公式失效。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block extra" id="license">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-num">07 / 许可与第三方组件</div>
+          <h2>用的是谁的<br>积木，写清楚。</h2>
+        </div>
+        <p>工具免费，第三方组件各按自己的许可证分发。</p>
+      </div>
+
+      <div class="vgrid" style="margin-top:26px">
+        <div class="vcard">
+          <h4>使用许可</h4>
+          <ul class="tight">
+            <li>本工具免费分发，可免费用于个人与所在机构的日常工作，无需授权费用。</li>
+            <li>暂未附标准开源许可证；请勿改名后作为商业产品再分发，或宣称由某事务所 / 软件公司官方出品。</li>
+            <li>随附的脱敏源码包供自行审阅与学习；转发时请连同本页一起给出，便于对方核对版本与校验值。</li>
+            <li>页面文案如需引用，请注明来源与本版本号 v0.43。</li>
+            <li>本工具不是任何准则、事务所或软件的官方产品；“不替代职业判断、结果必须人工复核”见【边界与免责声明】。</li>
+          </ul>
+        </div>
+        <div class="vcard">
+          <h4>隐私与合规说明</h4>
+          <ul class="tight">
+            <li>软件：无遥测、无崩溃上传、无后台服务、无开机自启；除你主动使用的 AI 复核外，全部处理在本机完成。</li>
+            <li>网站：单文件静态页，不使用 Cookie，不接入统计 / 广告 / 第三方脚本，不收集访问日志。</li>
+            <li>下载：安装包托管在夸克网盘，受平台账号规则与隐私条款约束。</li>
+            <li>未办理 ICP 备案：本页面是个人独立工具的介绍与下载页，不含经营性内容。若要用国内域名长期公开访问，需另行购买域名并办理备案。</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="lic">
+        <caption>程序内置的第三方开源组件（与软件内【开源项目与出处】页一致）：只列来源与用途，未复制第三方代码；许可证以各自仓库为准。</caption>
+        <thead><tr><th>组件</th><th>版本 / 说明</th><th>用途</th><th>许可证</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td>3.12</td><td>程序运行环境</td><td>PSF-2.0</td></tr>
+          <tr><td>Tcl/Tk (tkinter)</td><td>随 Python 安装</td><td>Windows 图形界面</td><td>Tcl/Tk License</td></tr>
+          <tr><td>PyInstaller</td><td>打包工具</td><td>生成单文件 exe</td><td>GPL-2.0-or-later（含 bootloader 例外）</td></tr>
+          <tr><td>RapidOCR / rapidocr-onnxruntime</td><td>1.4.4</td><td>抽凭影像中文 OCR（检测+识别+方向分类）</td><td>Apache-2.0</td></tr>
+          <tr><td>PP-OCRv4 模型</td><td>随 RapidOCR 内置</td><td>OCR 检测/识别/分类模型</td><td>Apache-2.0</td></tr>
+          <tr><td>ONNX Runtime</td><td>1.32.0</td><td>运行 OCR 模型的推理引擎</td><td>MIT</td></tr>
+          <tr><td>OpenCV</td><td>4.10 / 5.0</td><td>OCR 图像预处理（RapidOCR 依赖）</td><td>Apache-2.0</td></tr>
+          <tr><td>NumPy</td><td>2.3.5</td><td>图像数组与数值计算</td><td>BSD-3-Clause</td></tr>
+          <tr><td>Pillow (PIL)</td><td>11.3.0</td><td>图片读取、缩放与格式转换</td><td>MIT-CMU (HPND)</td></tr>
+          <tr><td>pypdfium2</td><td>5.16.0</td><td>PDF 逐页渲染为图片</td><td>BSD-3-Clause / Apache-2.0</td></tr>
+          <tr><td>PDFium</td><td>随 pypdfium2 内置</td><td>PDF 渲染引擎</td><td>BSD-3-Clause</td></tr>
+          <tr><td>pyclipper / Shapely / PyYAML</td><td>随 RapidOCR</td><td>OCR 文本框后处理与配置解析</td><td>MIT / BSD-3-Clause / MIT</td></tr>
+          <tr><td>openpyxl</td><td>3.1.5</td><td>底稿检查、只读扫描、报告导出</td><td>MIT</td></tr>
+          <tr><td>et-xmlfile</td><td>随 openpyxl</td><td>openpyxl 的 XML 读写依赖</td><td>MIT</td></tr>
+          <tr><td>xlrd</td><td>2.0.2</td><td>读取旧版 .xls 底稿</td><td>BSD-3-Clause</td></tr>
+        </tbody>
+      </table>
+
+      <table class="lic">
+        <caption>开发期使用、未随安装包分发的工具：</caption>
+        <thead><tr><th>组件</th><th>版本 / 说明</th><th>用途</th><th>许可证</th></tr></thead>
+        <tbody>
+          <tr><td>pdfplumber</td><td>0.11.11</td><td>开发期核对 PDF 版面/文本</td><td>MIT</td></tr>
+          <tr><td>pypdf</td><td>6.19.0</td><td>开发期读取/检查 PDF</td><td>BSD-3-Clause</td></tr>
+          <tr><td>python-docx</td><td>1.2.0</td><td>开发期读取 Word 文档（核对用）</td><td>MIT</td></tr>
+          <tr><td>pandas</td><td>3.0.3</td><td>开发期整理核对数据（未随 exe 使用）</td><td>BSD-3-Clause</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
 </main>
 
 
 
 <footer>
-
   <div class="wrap foot">
-
-    <div>AUDIT ASSISTANT · 独立桌面工具 · 2026</div>
-
-    <div>建议反馈：<a href="mailto:1582712668@qq.com">1582712668@qq.com</a> &nbsp;·&nbsp; <a href="#boundary">免责声明</a> &nbsp;·&nbsp; LOCAL FIRST</div>
-
+    <div>AUDIT ASSISTANT · 独立桌面工具 · v0.43</div>
+    <div>建议反馈：<a href="mailto:1582712668@qq.com">1582712668@qq.com</a> &nbsp;·&nbsp; <a href="#boundary">免责声明</a> &nbsp;·&nbsp; <a href="#license">许可</a> &nbsp;·&nbsp; <a href="#verify">校验与卸载</a> &nbsp;·&nbsp; <a href="#changelog">更新日志</a> &nbsp;·&nbsp; LOCAL FIRST<span class="foot-note">单文件静态页：不使用 Cookie，无统计与第三方脚本，不收集访问日志。页面最后更新 2026-12-27，安装包 SHA-256 见【下载信息】与【校验与卸载】。本工具未做代码签名，也未办理 ICP 备案；安装包由网盘平台按其条款托管。</span></div>
   </div>
-
 </footer>
 
 
@@ -674,33 +890,20 @@ window.SITE_CONFIG = {
   if (c.updated && $('metaUpdated')) $('metaUpdated').textContent = c.updated;
   if (c.fileName && $('fileName')) $('fileName').textContent = c.fileName;
 
-  var btn = $('downloadBtn');
-  var state = $('baiduState');
-  if (c.downloadUrl) {
-    btn.href = c.downloadUrl;
-    btn.target = '_blank';
-    btn.rel = 'noopener';
-    btn.innerHTML = '从百度网盘下载 <span aria-hidden="true">↗</span>';
-    if (state) state.textContent = '百度网盘';
-  } else {
-    btn.href = '#download';
-    btn.removeAttribute('target');
-    btn.innerHTML = '网盘链接准备中';
-    if (state) state.textContent = '即将开放';
+  var state = $('dlState');
+  function wire(id, url, label) {
+    var el = $(id);
+    if (!el) return;
+    if (url) {
+      el.href = url; el.target = '_blank'; el.rel = 'noopener';
+      if (label) el.innerHTML = label + ' <span aria-hidden="true">↗</span>';
+    } else {
+      el.href = '#download'; el.removeAttribute('target');
+    }
   }
-
-  if (c.baiduCode && $('baiduCode')) {
-    $('baiduCode').textContent = c.baiduCode;
-    var copy = $('copyCode');
-    if (copy) copy.addEventListener('click', function () {
-      var done = function () { copy.textContent = '已复制'; setTimeout(function () { copy.textContent = '复制'; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(c.baiduCode).then(done, function () {});
-      }
-    });
-  } else if ($('copyCode')) {
-    $('copyCode').style.display = 'none';
-  }
+  wire('downloadBtn', c.quarkExe, '从夸克网盘下载');
+  wire('sourceBtn', c.quarkZip, null);
+  if (state) state.textContent = c.quarkExe ? '夸克网盘' : '即将开放';
 
   if (c.sha256 && $('shaLine')) {
     $('shaLine').textContent = 'SHA-256: ' + c.sha256;
@@ -721,6 +924,33 @@ window.SITE_CONFIG = {
 
 </script>
 
+
+<script>
+(function () {
+  function txt(id) { var el = document.getElementById(id); return el ? (el.textContent || '').trim() : ''; }
+  function flash(btn) { var old = btn.textContent; btn.textContent = '已复制'; setTimeout(function () { btn.textContent = old; }, 1500); }
+  function fb(text, btn) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); flash(btn); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  var cfg = window.SITE_CONFIG || {};
+  var target = document.getElementById('shaFull');
+  if (cfg.sha256 && target) target.textContent = cfg.sha256;
+  var btns = document.querySelectorAll('.copy');
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var text = txt(btn.getAttribute('data-copy')); if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { flash(btn); }, function () { fb(text, btn); });
+        } else fb(text, btn);
+      });
+    })(btns[i]);
+  }
+})();
+</script>
 </body>
 
 </html>
