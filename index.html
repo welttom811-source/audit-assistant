@@ -3,31 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>审计小助手 v0.45 · 本地审计底稿工具</title>
-<meta name="description" content="审计小助手 v0.45：底稿检查、抽凭 OCR、拍凭核对、新纪元取数、Excel 写回、泛用核对（两表勾稽/银行余额调节/明细勾稽）、会计账表、ISA 240 审计分析，新增往来账龄分析（FIFO 冲减/坏账测算提示）与函证选样建议。全部本机运行，免费，无遥测。">
-<meta name="keywords" content="审计小助手,审计底稿,底稿检查,抽凭,拍凭核对,OCR,新纪元取数,Excel 写回,泛用核对,银行余额调节,科目余额表,ISA 240,本福德,账龄分析,往来函证,坏账测算,本地工具">
+<title>审计小助手 v0.46 · 本地审计底稿工具</title>
+<meta name="description" content="审计小助手 v0.46：底稿检查、抽凭 OCR、拍凭核对、新纪元取数、Excel 写回、泛用核对（两表勾稽/银行余额调节/明细勾稽）、会计账表、ISA 240 审计分析、往来账龄与函证选样，新增调整分录汇总与审定试算平衡、固定资产折旧测算（直线/双倍余额/年数总和）、测试选样（随机/系统/分层/PPS/大额全选）。全部本机运行，免费，无遥测。">
+<meta name="keywords" content="审计小助手,审计底稿,底稿检查,抽凭,拍凭核对,OCR,新纪元取数,Excel 写回,泛用核对,银行余额调节,科目余额表,ISA 240,本福德,账龄分析,往来函证,坏账测算,本地工具,调整分录,审定试算平衡,折旧测算,审计抽样,PPS">
 <meta name="author" content="审计小助手（独立开发者）">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://welttom811-source.github.io/audit-assistant/">
 <meta property="og:url" content="https://welttom811-source.github.io/audit-assistant/">
 <meta property="og:site_name" content="审计小助手">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="审计小助手 v0.45">
+<meta property="og:title" content="审计小助手 v0.46">
 <meta property="og:description" content="本地审计底稿工具：检查、抽凭、拍凭核对、取数、写回。免费，无遥测。">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"审计小助手","softwareVersion":"0.45","url":"https://welttom811-source.github.io/audit-assistant/","operatingSystem":"Windows 10/11 64-bit","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"审计小助手","softwareVersion":"0.46","url":"https://welttom811-source.github.io/audit-assistant/","operatingSystem":"Windows 10/11 64-bit","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
 <!--SITE_CONFIG 为唯一版本/校验/下载来源，改动后请同步校验区与页脚-->
 <script>
 window.SITE_CONFIG = {
-  version: "v0.45",
-  fileName: "审计小助手_v0.45_脱敏版.exe",
+  version: "v0.46",
+  fileName: "审计小助手_v0.46_脱敏版.exe",
   size: "472 MB",
   updated: "2026-12-27",
-  sha256: "157541ced3f5993ab0a0841fb308652f595e8324e576e2bcb94c2537963f069e",
-  quarkExe: "https://pan.quark.cn/s/cf183fd65fc7",
-  quarkZip: "https://pan.quark.cn/s/4953eab39cee",
+  sha256: "183a7a071f63755ea187c6ecf41e9ffcd485304dbb7c2cbbc1628a59f700425c",
+  quarkExe: "https://pan.quark.cn/s/b7569507681e",
+  quarkZip: "https://pan.quark.cn/s/d68d219f7dc8",
   email: "1582712668@qq.com"
 };
 </script>
@@ -85,11 +85,11 @@ footer a{color:var(--mut)}
 <body>
 <div class="wrap">
 <header>
-  <h1>审计小助手<span class="v">v0.45</span></h1>
+  <h1>审计小助手<span class="v">v0.46</span></h1>
   <p class="tag">本地审计底稿工具：检查、抽凭、拍凭核对、取数、写回。全部本机运行，不上传底稿。</p>
   <div class="cta">
-    <a class="btn btn-primary" id="downloadBtn" href="https://pan.quark.cn/s/cf183fd65fc7">夸克网盘下载（472 MB）</a>
-    <a class="btn" id="sourceBtn" href="https://pan.quark.cn/s/4953eab39cee">脱敏源码 ZIP（1 MB）</a>
+    <a class="btn btn-primary" id="downloadBtn" href="https://pan.quark.cn/s/b7569507681e">夸克网盘下载（472 MB）</a>
+    <a class="btn" id="sourceBtn" href="https://pan.quark.cn/s/d68d219f7dc8">脱敏源码 ZIP（1 MB）</a>
     <a class="btn" id="emailBtn" href="mailto:1582712668@qq.com">邮件索取安装包</a>
   </div>
   <p class="meta">免费 · 无遥测 · 无自启 · Win10/11 64 位 · 更新于 2026-12-27</p>
@@ -106,29 +106,39 @@ footer a{color:var(--mut)}
     <li><b>会计账表（v0.44）</b>：序时账→凭证借贷平衡→科目余额表（CAS 六大类）→简易资负/利润表勾稽，一键导出多 sheet 底稿。</li>
     <li><b>审计分析（v0.44）</b>：ISA 240 分录风险排序（整千整百/期末年末/周末/调整/罕见科目/笼统摘要/超大额/重复）+ 本福德首位数字筛查；给原因、留空测试列，只提示不替代判断。</li>
     <li><b>账龄 / 函证（v0.45）</b>：往来明细或余额表→按单位账龄分桶（区间可改）、FIFO 先发生先冲减、坏账测算提示；函证选样建议（大额前 N → 覆盖率 → 长账龄 → 固定种子随机，可复现），导出 Excel 预留回函填写列。</li>
+    <li><b>调整分录 / 审定试算（v0.46）</b>：调整分录表逐笔查借贷平衡、按科目与报表类别归集，叠加账面余额表出审定试算平衡表，并列出「调整表有、账面没有」的科目。</li>
+    <li><b>折旧测算（v0.46）</b>：固定资产卡片→直线法 / 双倍余额递减法 / 年数总和法重算累计折旧，与账面已提折旧比对（少提 / 多提 / 已提足 / 超提），当月增加次月计提，可出未来 N 个月折旧表。</li>
+    <li><b>测试选样（v0.46）</b>：简单随机 / 系统等距 / 分层随机 / 货币单元 PPS / 大额全选，固定种子可复现；样本清单保留原表列并预留核对结果、凭证影像、差异说明空列，可直接当抽凭工作表。</li>
   </ul>
 </section>
 
 <section id="universal">
-  <h2>泛用核对 / 会计 / 分析 / 账龄函证（v0.45）</h2>
+  <h2>泛用核对 / 会计 / 分析 / 账龄函证 / 调整折旧选样（v0.46）</h2>
   <ul>
     <li>不绑定某一家财务软件：只要导出带表头的 Excel/CSV（日期/凭证号/科目/借方/贷方/摘要），就能跑核对与账表。</li>
     <li>核对容差可调（默认 0.01），重复主键单独列出不硬配；银行调节自动分四类未达账项。</li>
     <li>分析参考开源 gl-risk-scoring（MIT）思路独立实现；出处与许可证见软件内【开源项目与出处】及源码 参考资料/开源参考_v0.44.md。</li>
     <li>账龄两种口径都支持：①往来明细（单位 + 发生日期 + 金额，收回记负数）②余额表（单位 + 期末余额 + 账龄天数）；截止日可指定，留空取明细最大日期；分桶与坏账比例都能改，坏账只是提示，口径由项目组定。</li>
     <li>函证选样只给建议与理由（大额 / 覆盖率补足 / 长账龄 / 可复现随机），不替你决定函证范围与方式；导出的 Excel 留了回函日期、回函金额、差异、备注空列。</li>
-    <li>零数据上手：随包「示例数据」（8 个虚构表）+「一键演示.bat」，双击跑完两表核对 / 银行调节 / 明细勾稽 / 会计账表 / 风险分析 / 账龄 / 账龄 FIFO / 函证建议八个场景（约 2–4 分钟，首次含自解压），结果写「演示结果」目录（每项 xlsx + md + log）。</li>
+    <li>调整分录只报差异不改分录：逐笔借贷平衡、按科目/报表类别归集、审定试算平衡（审定额 = 账面借 − 账面贷 + 调整借 − 调整贷），不平衡与未匹配科目都单独列出，由项目组复核。</li>
+    <li>折旧口径与教材一致：当月增加次月计提；双倍余额递减法年内各月相同、最后两年平均摊销；累计折旧以原值 − 预计净残值为上限；残值率与预计净残值两种列都认。工具不判断会计政策是否恰当，也不替代减值测试。</li>
+    <li>选样可复现：固定随机种子 + 方法 + 参数写进底稿即可重跑；PPS 金额≥抽样间隔的项目必选，大额跨多个抽样点时同一笔只计一次（报告会说明）。样本量、可容忍错报与抽样风险推断由项目组按准则确定。</li>
+    <li>零数据上手：随包「示例数据」（12 个虚构表）+「一键演示.bat」，双击跑完两表核对 / 银行调节 / 明细勾稽 / 会计账表 / 风险分析 / 账龄 / 账龄 FIFO / 函证建议 / 调整分录汇总 / 审定试算平衡 / 折旧测算 / 测试选样 PPS 十二个场景（约 3–5 分钟，首次含自解压），结果写「演示结果」目录（每项 xlsx + md + log）。</li>
   </ul>
   <div class="cmdline"><code id="cmdRc">audit_assistant.py reconcile tie --a 表A.xlsx --b 表B.xlsx --keys 凭证号 --values 金额</code><button type="button" class="copy" data-copy="cmdRc">复制</button></div>
   <div class="cmdline"><code id="cmdAc">audit_assistant.py accounting all --file 序时账.xlsx</code><button type="button" class="copy" data-copy="cmdAc">复制</button></div>
   <div class="cmdline"><code id="cmdAn">audit_assistant.py analytics run --file 序时账.xlsx --out-xlsx 风险排序.xlsx</code><button type="button" class="copy" data-copy="cmdAn">复制</button></div>
   <div class="cmdline"><code id="cmdAg">audit_assistant.py aging aging --a 往来明细.xlsx --as-of 2026-12-31 --fifo --out-xlsx 账龄分析.xlsx</code><button type="button" class="copy" data-copy="cmdAg">复制</button></div>
+  <div class="cmdline"><code id="cmdAj">audit_assistant.py adjust sum --file 调整分录.xlsx --out-xlsx 调整汇总.xlsx</code><button type="button" class="copy" data-copy="cmdAj">复制</button></div>
+  <div class="cmdline"><code id="cmdAjT">audit_assistant.py adjust trial --book 账面余额表.xlsx --adj 调整分录.xlsx --out-xlsx 审定试算.xlsx</code><button type="button" class="copy" data-copy="cmdAjT">复制</button></div>
+  <div class="cmdline"><code id="cmdDp">audit_assistant.py depr run --file 固定资产卡片.xlsx --as-of 2026-12-31 --schedule-months 3 --out-xlsx 折旧测算.xlsx</code><button type="button" class="copy" data-copy="cmdDp">复制</button></div>
+  <div class="cmdline"><code id="cmdSp">audit_assistant.py sample run --file 抽样总体.xlsx --method pps --n 20 --seed 20261227 --out-xlsx 样本清单.xlsx</code><button type="button" class="copy" data-copy="cmdSp">复制</button></div>
   <div class="cmdline"><code id="cmdCf">audit_assistant.py aging confirm --a 往来明细.xlsx --top 20 --coverage 0.7 --seed 20261227 --out-xlsx 函证建议.xlsx</code><button type="button" class="copy" data-copy="cmdCf">复制</button></div>
 </section>
 
 <section id="demo">
-  <h2>在线试算：两表核对 / 银行调节 / 账龄（不上传任何数据）</h2>
-  <p class="meta">核对与银行模式每行一条「主键,金额」；账龄模式每行一条「单位,发生日期,金额」（逗号 / Tab / 分号分隔，金额为负表示收回）。纯浏览器本地计算，关页即消失；完整版的重复键处理、明细勾稽、会计账表、风险分析、FIFO 冲减、坏账测算与函证选样见安装包。</p>
+  <h2>在线试算：两表核对 / 银行调节 / 账龄 / 折旧 / 选样（不上传任何数据）</h2>
+  <p class="meta">核对与银行模式每行一条「主键,金额」；账龄模式每行一条「单位,发生日期,金额」（逗号 / Tab / 分号分隔，金额为负表示收回）。折旧模式每行「编号,原值,残值率,启用日期,年限,方法,已提折旧」；选样模式每行「凭证号,金额」。纯浏览器本地计算，关页即消失；完整版的重复键处理、明细勾稽、会计账表、风险分析、FIFO 冲减、坏账测算、函证选样、调整分录与审定试算、未来月折旧表、大额全选与可填写抽凭工作表见安装包。</p>
   <div class="demo">
     <div><label for="demoA">表 A（如：账面）</label><textarea id="demoA">P001,1000.00
 P002,250.50
@@ -140,10 +150,12 @@ P003,88.00
 P005,9.99</textarea></div>
   </div>
   <div class="demo-bar">
-    <label for="demoMode">模式</label><select id="demoMode"><option value="tie">两表核对</option><option value="bank">银行余额调节</option><option value="aging">账龄分析</option></select>
+    <label for="demoMode">模式</label><select id="demoMode"><option value="tie">两表核对</option><option value="bank">银行余额调节</option><option value="aging">账龄分析</option><option value="depr">折旧测算</option><option value="sample">测试选样</option></select>
     <span id="demoAgOpts" style="display:none"><label for="demoAsOf">截止日</label><input id="demoAsOf" type="date" value="2026-12-27"><label for="demoFifo"><input id="demoFifo" type="checkbox"> FIFO 冲减</label></span>
-    <label for="demoTol">容差</label><input id="demoTol" type="number" step="0.01" value="0.01">
-    <button type="button" class="btn btn-primary" id="demoRun">开始核对</button>
+    <span id="demoDeOpts" style="display:none"><label for="demoDeAsOf">基准日</label><input id="demoDeAsOf" type="date" value="2026-12-27"><label for="demoDeMethod">方法</label><select id="demoDeMethod"><option value="row">按行内方法</option><option value="straight">直线法</option><option value="dbb">双倍余额递减法</option><option value="syd">年数总和法</option></select></span>
+    <span id="demoSpOpts" style="display:none"><label for="demoSpMethod">选样方法</label><select id="demoSpMethod"><option value="pps">货币单元 PPS</option><option value="stratified">分层随机</option><option value="systematic">系统等距</option><option value="random">简单随机</option></select><label for="demoSpN">样本量</label><input id="demoSpN" type="number" min="1" value="5"><label for="demoSpSeed">种子</label><input id="demoSpSeed" type="number" value="20261227"></span>
+    <span id="demoTolWrap"><label for="demoTol">容差</label><input id="demoTol" type="number" step="0.01" value="0.01"></span>
+    <button type="button" class="btn btn-primary" id="demoRun">开始试算</button>
     <span class="meta" id="demoHint">两表示例：P002 差 0.50、P004 仅 A、P005 仅 B；银行示例：四类未达账项各 1 笔（金额正=收、负=付）；账龄示例：4 家单位、6 笔明细，含 1 笔收回与 2 行脏数据（单位为空 / 日期无法识别）</span>
   </div>
   <div id="demoOut" aria-live="polite"></div>
@@ -151,24 +163,25 @@ P005,9.99</textarea></div>
 
 <section id="faq">
   <h2>常见问题</h2>
-  <details><summary>下载后怎么快速验证能用？</summary><p>把「一键演示.bat」与 exe 放同一目录（「示例数据」文件夹同级），双击后跑完 8 个虚构场景（约 2–4 分钟，首次含自解压）并打开「演示结果」目录。也可在 cmd 里跑 <code>审计小助手_v0.45_脱敏版.exe --selftest &gt; out.txt 2&gt;&amp;1</code> 看自测结果（窗口版直接双击自测看不到输出）。</p></details>
+  <details><summary>下载后怎么快速验证能用？</summary><p>把「一键演示.bat」与 exe 放同一目录（「示例数据」文件夹同级），双击后跑完 12 个虚构场景（约 3–5 分钟，首次含自解压；本机实测 198.5 秒）并打开「演示结果」目录。也可在 cmd 里跑 <code>审计小助手_v0.46_脱敏版.exe --selftest &gt; out.txt 2&gt;&amp;1</code> 看自测结果（窗口版直接双击自测看不到输出）。</p></details>
 <details><summary>要联网吗？</summary><p>除你主动点的 AI 复核外，全部本机处理；网站本身不接统计、不收集日志。</p></details>
   <details><summary>怎么确认安装包没被改？</summary><p>下载后核对下面的 SHA-256，一致再运行。</p></details>
-<details><summary>下载后要安装吗？启动慢/被拦截怎么办？</summary><p>绿色单文件，<b>免安装</b>：放任意目录双击即运行，首次启动约 10–40 秒自解压 OCR 依赖属正常。SmartScreen 拦截点「更多信息 → 仍要运行」（未做代码签名）。命令行自测请在 cmd 里重定向输出（窗口版双击看不到文字）：<code>审计小助手_v0.45_脱敏版.exe --selftest &gt; selftest.txt 2&gt;&amp;1</code>。</p></details>
-<details><summary>支持哪些软件导出的表？</summary><p>用友 / 金蝶 / 新纪元 / 银行网银流水 / 手工表的中文表头大多可自动识别（记账日期、凭证字号、科目编码、借方金额、贷方金额、业务摘要、往来单位、期末余额、账龄天数等）；识别不了时在界面或命令行显式指定列名。完整别名表见随包《使用手册_泛用核对与会计_v0.45.md》。</p></details>
+<details><summary>下载后要安装吗？启动慢/被拦截怎么办？</summary><p>绿色单文件，<b>免安装</b>：放任意目录双击即运行，首次启动约 10–40 秒自解压 OCR 依赖属正常。SmartScreen 拦截点「更多信息 → 仍要运行」（未做代码签名）。命令行自测请在 cmd 里重定向输出（窗口版双击看不到文字）：<code>审计小助手_v0.46_脱敏版.exe --selftest &gt; selftest.txt 2&gt;&amp;1</code>。</p></details>
+<details><summary>支持哪些软件导出的表？</summary><p>用友 / 金蝶 / 新纪元 / 银行网银流水 / 手工表的中文表头大多可自动识别（记账日期、凭证字号、科目编码、借方金额、贷方金额、业务摘要、往来单位、期末余额、账龄天数等）；识别不了时在界面或命令行显式指定列名。完整别名表见随包《使用手册_泛用核对与会计_v0.46.md》。</p></details>
   <details><summary>账龄和函证怎么用？会替我做抽样决定吗？</summary><p>界面第 ⑧ 页「账龄函证」：选往来明细（单位/发生日期/金额）或余额表（单位/期末余额/账龄天数），截止日留空取明细最大日期，可勾 FIFO 冲减、改账龄区间与坏账比例；模式切「函证建议」再设前 N 大、覆盖率、长账龄阈值与随机种子。<b>不会替你决定</b>：选样理由、覆盖率与方式建议都要项目组确认，坏账比例只是提示口径。命令行等价 <code>aging aging</code> / <code>aging confirm</code>，详见手册第 7、8 节。</p></details>
+  <details><summary>调整分录、折旧、选样怎么用？会替我做审计决定吗？</summary><p>界面第 ⑨ 页「测算与选样」四种模式：<b>调整分录汇总</b>（选调整分录表，逐笔查借贷平衡、按科目与报表类别归集）；<b>审定试算平衡</b>（再选账面余额表，审定额 = 账面借 − 账面贷 + 调整借 − 调整贷，未匹配科目单列）；<b>折旧测算</b>（选固定资产卡片与基准日，直线法/双倍余额递减法/年数总和法重算累计折旧并与账面已提比对，可出未来 N 个月折旧表）；<b>测试选样</b>（选总体表与方法/样本量/随机种子，简单随机、系统等距、分层随机、货币单元 PPS、大额全选）。<b>不会替你决定</b>：调整分录是否正确、折旧政策与年限是否恰当、样本量与可容忍错报及抽样风险推断，都要项目组按准则确定；工具只报差异、给可复现的选样清单并预留核对填写列。命令行等价 <code>adjust sum</code> / <code>adjust trial</code> / <code>depr run</code> / <code>sample run</code>，详见手册第 9–11 节。</p></details>
 </section>
 
 <section id="verify">
   <h2>校验与卸载</h2>
-  <div class="cmdline"><code id="shaFull">157541ced3f5993ab0a0841fb308652f595e8324e576e2bcb94c2537963f069e</code><button type="button" class="copy" data-copy="shaFull">复制</button></div>
-  <div class="cmdline"><code id="cmdCertutil">certutil -hashfile 审计小助手_v0.45_脱敏版.exe SHA256</code><button type="button" class="copy" data-copy="cmdCertutil">复制</button></div>
+  <div class="cmdline"><code id="shaFull">183a7a071f63755ea187c6ecf41e9ffcd485304dbb7c2cbbc1628a59f700425c</code><button type="button" class="copy" data-copy="shaFull">复制</button></div>
+  <div class="cmdline"><code id="cmdCertutil">certutil -hashfile 审计小助手_v0.46_脱敏版.exe SHA256</code><button type="button" class="copy" data-copy="cmdCertutil">复制</button></div>
   <p class="meta">卸载：绿色单文件，删除 exe 与「演示结果」目录即可，无安装目录、服务或自启残留。</p>
 </section>
 
 <section id="changelog">
   <h2>更新</h2>
-  <p class="meta">v0.45（2026-12-27）新增账龄分析（明细/余额表两口径、FIFO 冲减、区间与坏账比例可改）与往来函证选样建议（大额→覆盖率→长账龄→可复现随机，预留回函填写列），界面第 ⑧ 页、命令行 aging aging / aging confirm、一键演示升为 8 场景；v0.44（2026-12-27）新增泛用核对（两表勾稽/银行余额调节/明细↔余额）、会计账表（凭证平衡→科目余额表→简易报表）、ISA 240 审计分析＋本福德筛查、中文列名自动识别、一键演示.bat；v0.43（2026-12-25）新增拍凭核对；v0.42 新增 API 供应商预设与 AI 复核。</p>
+  <p class="meta">v0.46（2026-12-27）新增调整分录汇总与审定试算平衡（逐笔借贷平衡、按科目/报表类别归集、审定额=账面借−账面贷+调整借−调整贷、未匹配科目单列）、折旧测算（直线法/双倍余额递减法/年数总和法，当月增加次月计提，与账面已提折旧比对，可出未来月折旧表）、测试选样（简单随机/系统等距/分层随机/货币单元 PPS/大额全选，固定种子可复现，样本清单预留核对结果与凭证影像空列），界面第 ⑨ 页「测算与选样」、命令行 adjust / depr / sample、一键演示升为 12 场景、在线试算升为五模式；v0.46（2026-12-27）新增账龄分析（明细/余额表两口径、FIFO 冲减、区间与坏账比例可改）与往来函证选样建议（大额→覆盖率→长账龄→可复现随机，预留回函填写列），界面第 ⑧ 页、命令行 aging aging / aging confirm；v0.44（2026-12-27）新增泛用核对（两表勾稽/银行余额调节/明细↔余额）、会计账表（凭证平衡→科目余额表→简易报表）、ISA 240 审计分析＋本福德筛查、中文列名自动识别、一键演示.bat；v0.43（2026-12-25）新增拍凭核对；v0.42 新增 API 供应商预设与 AI 复核。</p>
 </section>
 
 <section id="license">
@@ -182,9 +195,9 @@ P005,9.99</textarea></div>
 </section>
 
 <footer>
-  <div>建议反馈：<a href="mailto:1582712668@qq.com">1582712668@qq.com</a> · <a href="#verify">校验</a> · <a href="#license">许可</a> · v0.45 · 2026-12-27</div>
+  <div>建议反馈：<a href="mailto:1582712668@qq.com">1582712668@qq.com</a> · <a href="#verify">校验</a> · <a href="#license">许可</a> · v0.46 · 2026-12-27</div>
   <span class="foot-note">本页地址（可直接转发）：<a href="https://welttom811-source.github.io/audit-assistant/">https://welttom811-source.github.io/audit-assistant/</a></span>
-  <span class="foot-note">脱敏源码供审阅学习：<a href="https://pan.quark.cn/s/4953eab39cee">夸克网盘</a>。转发请连同本页与校验值一起给出。</span>
+  <span class="foot-note">脱敏源码供审阅学习：<a href="https://pan.quark.cn/s/d68d219f7dc8">夸克网盘</a>。转发请连同本页与校验值一起给出。</span>
 </footer>
 </div>
 
@@ -265,6 +278,8 @@ P005,9.99</textarea></div>
   function run() {
     var mode = M ? M.value : 'tie';
     if (mode === 'aging') { runAging(); return; }
+    if (mode === 'depr') { runDepr(); return; }
+    if (mode === 'sample') { runSample(); return; }
     var tol = parseFloat(T && T.value); if (!isFinite(tol) || tol < 0) tol = 0.01;
     var a = parse(A.value), b = parse(B.value);
     var keys = {}, k;
@@ -376,30 +391,200 @@ P005,9.99</textarea></div>
     html += '<p class="meta">在线版只做分桶与 FIFO 演示；坏账测算、函证选样建议与 Excel/MD 导出请用安装包（界面第 ⑧ 页）。</p>';
     O.innerHTML = html;
   }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function monthsUsed(start, asOf) { return (asOf.getUTCFullYear() - start.getUTCFullYear()) * 12 + (asOf.getUTCMonth() - start.getUTCMonth()); }
+  function deprAcc(cost, residual, lifeMonths, method, months) {
+    var cap = r2(cost - residual), acc = 0, years = Math.max(1, Math.round(lifeMonths / 12));
+    var yearStart = cost, tailBase = null, monthly = 0, n = 0;
+    for (var i = 0; i < months && acc < cap - 0.005; i++) {
+      var yi = Math.floor(i / 12);
+      if (i % 12 === 0) yearStart = r2(cost - acc);
+      if (method === 'dbb') {
+        if (yi >= years - 2) { if (tailBase === null) tailBase = r2(cost - acc); monthly = r2((tailBase - residual) / 24); }
+        else monthly = r2(yearStart * (2 / years) / 12);
+      } else if (method === 'syd') {
+        var sum = years * (years + 1) / 2;
+        monthly = r2((cost - residual) * ((years - yi) / sum) / 12);
+      } else monthly = r2((cost - residual) / lifeMonths);
+      acc = r2(acc + Math.min(monthly, cap - acc)); n++;
+    }
+    return { acc: acc, monthly: monthly, n: n, cap: cap };
+  }
+  function parseRate(s) {
+    var t = String(s || '').trim(); if (!t) return 0;
+    if (t.indexOf('%') >= 0) return parseFloat(t) / 100;
+    var v = parseFloat(t); if (!isFinite(v)) return 0;
+    return v > 1 ? v / 100 : v;
+  }
+  function normMethod(s) {
+    var t = String(s || '').trim();
+    if (t.indexOf('双倍') >= 0) return 'dbb';
+    if (t.indexOf('年数总和') >= 0 || t.indexOf('年限总和') >= 0) return 'syd';
+    return 'straight';
+  }
+  function runDepr() {
+    var asOfEl = document.getElementById('demoDeAsOf'), mEl = document.getElementById('demoDeMethod');
+    var asOf = parseDate(asOfEl && asOfEl.value) || new Date(Date.UTC(2026, 11, 27));
+    var force = mEl ? mEl.value : 'row';
+    var tol = parseFloat(T && T.value); if (!isFinite(tol) || tol < 0) tol = 0.01;
+    var lines = String(A.value || '').split(/\r?\n/), rows = [], skipped = [];
+    var totCost = 0, totCalc = 0, totBook = 0, full = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim(); if (!ln) continue;
+      var p = ln.split(/[,\t;]+/); if (p.length < 7) p = ln.split(/\s+/);
+      if (p.length < 7) { skipped.push('第' + (i + 1) + '行：字段不足（需 编号,原值,残值率,启用日期,年限,方法,已提折旧）'); continue; }
+      var id = p[0].trim(), cost = parseFloat(String(p[1]).replace(/,/g, '')), rate = parseRate(p[2]);
+      var d = parseDate(p[3]), years = parseFloat(p[4]), book = parseFloat(String(p[6]).replace(/,/g, ''));
+      if (!isFinite(cost) || cost <= 0) { skipped.push('第' + (i + 1) + '行：原值无法识别（' + id + '）'); continue; }
+      if (!d) { skipped.push('第' + (i + 1) + '行：日期无法识别（' + id + '）'); continue; }
+      if (!isFinite(years) || years <= 0) { skipped.push('第' + (i + 1) + '行：使用年限无法识别（' + id + '）'); continue; }
+      if (!isFinite(book)) book = 0;
+      var mu = monthsUsed(d, asOf);
+      if (mu < 0) { skipped.push('第' + (i + 1) + '行：启用日期晚于基准日（' + id + '）'); continue; }
+      var life = Math.round(years * 12), charge = Math.min(mu, life);
+      var method = force === 'row' ? normMethod(p[5]) : force;
+      var residual = r2(cost * rate), res = deprAcc(cost, residual, life, method, charge);
+      var diff = r2(res.acc - book), tip;
+      if (book > res.cap + tol) tip = '超提';
+      else if (res.acc >= res.cap - 0.005) { tip = '已提足'; full++; }
+      else if (Math.abs(diff) <= tol) tip = '一致';
+      else if (diff > 0) tip = '账面少提';
+      else tip = '账面多提';
+      totCost += cost; totCalc += res.acc; totBook += book;
+      rows.push([id, cost, method === 'dbb' ? '双倍余额' : (method === 'syd' ? '年数总和' : '直线'), charge, res.monthly, res.acc, book, diff, tip]);
+    }
+    var html = '<p><span class="ok">资产 ' + rows.length + '</span> · 跳过 ' + skipped.length + ' 行 · 原值合计 ' + r2(totCost).toFixed(2) + ' · 测算累计折旧 ' + r2(totCalc).toFixed(2) + ' · 账面累计 ' + r2(totBook).toFixed(2) + ' · <span class="bad">差异合计 ' + r2(totCalc - totBook).toFixed(2) + '</span> · 已提足 ' + full + ' · 基准日 ' + asOf.toISOString().slice(0, 10) + '</p>';
+    if (rows.length) {
+      html += '<table><tr><th>资产</th><th>原值</th><th>方法</th><th>计提月数</th><th>月折旧额</th><th>测算累计</th><th>账面累计</th><th>差异</th><th>提示</th></tr>';
+      for (var j = 0; j < rows.length && j < 50; j++) {
+        var r = rows[j];
+        html += '<tr><td>' + esc(r[0]) + '</td><td>' + r[1].toFixed(2) + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4].toFixed(2) + '</td><td>' + r[5].toFixed(2) + '</td><td>' + r[6].toFixed(2) + '</td><td class="' + (Math.abs(r[7]) > tol ? 'bad' : 'ok') + '">' + r[7].toFixed(2) + '</td><td>' + r[8] + '</td></tr>';
+      }
+      html += '</table>';
+    }
+    if (skipped.length) html += '<p class="meta">跳过行：' + esc(skipped.slice(0, 10).join('；')) + (skipped.length > 10 ? ' …' : '') + '</p>';
+    html += '<p class="meta">口径与安装包一致：当月增加次月计提；双倍余额递减法年内各月相同、最后两年平均摊销；累计折旧以原值−净残值为上限。完整卡片列自动识别、异常清单、未来月折旧表与 Excel/MD 导出请用安装包（界面第 ⑨ 页）。</p>';
+    O.innerHTML = html;
+  }
+  function prng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function runSample() {
+    var mEl = document.getElementById('demoSpMethod'), nEl = document.getElementById('demoSpN'), sEl = document.getElementById('demoSpSeed');
+    var method = mEl ? mEl.value : 'pps';
+    var n = parseInt(nEl && nEl.value, 10); if (!isFinite(n) || n < 1) n = 5;
+    var seed = parseInt(sEl && sEl.value, 10); if (!isFinite(seed)) seed = 20261227;
+    var rng = prng(seed);
+    var lines = String(A.value || '').split(/\r?\n/), pop = [], skipped = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim(); if (!ln) continue;
+      var p = ln.split(/[,\t;]+/); if (p.length < 2) p = ln.split(/\s+/);
+      if (p.length < 2) { skipped++; continue; }
+      var amt = Math.abs(parseFloat(String(p[1]).replace(/,/g, '')));
+      if (!p[0].trim() || !isFinite(amt)) { skipped++; continue; }
+      pop.push({ id: p[0].trim(), amt: amt, row: i + 1 });
+    }
+    var N = pop.length, total = 0;
+    for (var k = 0; k < N; k++) total += pop[k].amt;
+    total = r2(total);
+    if (n > N) n = N;
+    var picked = {}, reason = {}, layer = {}, interval = null, start = null;
+    function take(idx, why, lay) { if (!picked[idx]) { picked[idx] = 1; reason[idx] = why; layer[idx] = lay || ''; } }
+    if (method === 'pps' && total > 0) {
+      interval = r2(total / n); start = r2(rng() * interval);
+      var cum = 0, pts = [];
+      for (var q = 0; q < n; q++) { var pt = start + q * interval; if (pt < total) pts.push(pt); }
+      for (var a2 = 0; a2 < N; a2++) {
+        var before = cum; cum = r2(cum + pop[a2].amt);
+        if (pop[a2].amt >= interval) { take(a2, '金额≥间隔，必选'); continue; }
+        for (var b2 = 0; b2 < pts.length; b2++) if (pts[b2] > before && pts[b2] <= cum) { take(a2, '累计金额跨过抽样点'); break; }
+      }
+    } else if (method === 'systematic' && N > 0) {
+      var step = Math.max(1, Math.floor(N / n)), s0 = Math.floor(rng() * step);
+      for (var c2 = 0; c2 < n; c2++) { var ix = s0 + c2 * step; if (ix < N) take(ix, '等距间隔 ' + step + '，起点 ' + (s0 + 1)); }
+    } else if (method === 'stratified' && N > 0) {
+      var pos = pop.map(function (x) { return x.amt; }).filter(function (x) { return x > 0; }).sort(function (x, y) { return x - y; });
+      var t1 = pos.length ? pos[Math.floor(pos.length / 3)] : 0, t2 = pos.length ? pos[Math.floor(pos.length * 2 / 3)] : 0;
+      var groups = [[], [], []], gAmt = [0, 0, 0];
+      for (var d2 = 0; d2 < N; d2++) { var g = pop[d2].amt <= t1 ? 0 : (pop[d2].amt <= t2 ? 1 : 2); groups[g].push(d2); gAmt[g] += pop[d2].amt; }
+      var labels = ['≤' + r2(t1), r2(t1) + '–' + r2(t2), '>' + r2(t2)];
+      var alloc = [0, 0, 0], sumAmt = gAmt[0] + gAmt[1] + gAmt[2];
+      for (var e2 = 0; e2 < 3; e2++) alloc[e2] = groups[e2].length ? Math.max(1, Math.round(n * (sumAmt ? gAmt[e2] / sumAmt : 1 / 3))) : 0;
+      var tot = alloc[0] + alloc[1] + alloc[2];
+      while (tot > n) { var mx = 0; for (var f2 = 1; f2 < 3; f2++) if (alloc[f2] > alloc[mx]) mx = f2; if (alloc[mx] <= 1) break; alloc[mx]--; tot--; }
+      while (tot < n) { var big = 0; for (var g2 = 1; g2 < 3; g2++) if (gAmt[g2] > gAmt[big]) big = g2; if (alloc[big] >= groups[big].length) { var alt = -1; for (var h2 = 0; h2 < 3; h2++) if (alloc[h2] < groups[h2].length) { alt = h2; break; } if (alt < 0) break; alloc[alt]++; } else alloc[big]++; tot++; }
+      for (var i2 = 0; i2 < 3; i2++) {
+        var arr = groups[i2].slice();
+        for (var j2 = arr.length - 1; j2 > 0; j2--) { var sw = Math.floor(rng() * (j2 + 1)), tmp = arr[j2]; arr[j2] = arr[sw]; arr[sw] = tmp; }
+        for (var k2 = 0; k2 < Math.min(alloc[i2], arr.length); k2++) take(arr[k2], '分层随机（层内 ' + Math.min(alloc[i2], arr.length) + '/' + arr.length + '）', labels[i2]);
+      }
+    } else {
+      var all = []; for (var l2 = 0; l2 < N; l2++) all.push(l2);
+      for (var m2 = all.length - 1; m2 > 0; m2--) { var s2 = Math.floor(rng() * (m2 + 1)), t3 = all[m2]; all[m2] = all[s2]; all[s2] = t3; }
+      for (var n2 = 0; n2 < n; n2++) take(all[n2], '简单随机');
+    }
+    var idxs = []; for (var key in picked) if (Object.prototype.hasOwnProperty.call(picked, key)) idxs.push(+key);
+    idxs.sort(function (x, y) { return x - y; });
+    var sampAmt = 0; for (var o2 = 0; o2 < idxs.length; o2++) sampAmt += pop[idxs[o2]].amt;
+    var cn = { pps: '货币单元 PPS/MUS', stratified: '分层随机', systematic: '系统（等距）', random: '简单随机' }[method] || method;
+    var html = '<p><span class="ok">' + cn + '</span> · 总体 ' + N + ' 笔 / ' + total.toFixed(2) + ' · 样本 ' + idxs.length + ' 笔 / ' + r2(sampAmt).toFixed(2) + ' · 金额覆盖率 ' + (total ? (sampAmt / total).toFixed(4) : '0') + ' · 种子 ' + seed + (interval !== null ? ' · 抽样间隔 ' + interval.toFixed(2) + ' · 随机起点 ' + start.toFixed(2) : '') + (skipped ? ' · 跳过 ' + skipped + ' 行' : '') + '</p>';
+    if (method === 'pps' && idxs.length < n) html += '<p class="meta">样本笔数少于请求样本量：大额项目跨越多个抽样点，同一笔只计一次（PPS 正常现象）。可增大样本量，或先把大额项目单独全选。</p>';
+    if (idxs.length) {
+      html += '<table><tr><th>原表行号</th><th>凭证号</th><th>金额</th><th>层</th><th>选样理由</th></tr>';
+      for (var p2 = 0; p2 < idxs.length && p2 < 50; p2++) { var it = pop[idxs[p2]]; html += '<tr><td>' + it.row + '</td><td>' + esc(it.id) + '</td><td>' + it.amt.toFixed(2) + '</td><td>' + esc(layer[idxs[p2]] || '') + '</td><td>' + esc(reason[idxs[p2]]) + '</td></tr>'; }
+      html += '</table>';
+    }
+    html += '<p class="meta">在线版随机序列由浏览器伪随机数生成（同种子在本页可复现），与安装包的随机序列不同，口径与公式一致；安装包另支持大额全选、自定义分层、选中概率与可填写的抽凭工作表。样本量、可容忍错报与抽样风险由项目组按准则确定，本页不构成统计推断结论。</p>';
+    O.innerHTML = html;
+  }
   var SAMPLE = {
     tie: ['P001,1000.00\nP002,250.50\nP003,88.00\nP004,12.34', 'P001,1000.00\nP002,250.00\nP003,88.00\nP005,9.99'],
     bank: ['D01,5000.00\nD02,-1200.00\nD03,800.00\nD04,-300.00', 'D01,5000.00\nD02,-1200.00\nD05,2600.00\nD06,-90.00'],
-    aging: ['示例客户甲,2026-12-05,12000\n示例客户甲,2025-11-20,5000\n示例客户甲,2026-12-20,-4000\n示例客户乙,2026-08-01,3000\n示例客户丁,2025-03-10,20000\n示例客户戊,2026-12-25,1500\n,2026-12-01,900\n示例客户己,待确认,200', '']
+    aging: ['示例客户甲,2026-12-05,12000\n示例客户甲,2025-11-20,5000\n示例客户甲,2026-12-20,-4000\n示例客户乙,2026-08-01,3000\n示例客户丁,2025-03-10,20000\n示例客户戊,2026-12-25,1500\n,2026-12-01,900\n示例客户己,待确认,200', ''],
+    depr: ['FA-001,120000,0.05,2024-01-15,5,直线法,34200\nFA-002,60000,0.05,2026-11-20,5,直线法,0\nFA-003,100000,0,2024-01-01,5,双倍余额递减法,0\nFA-004,100000,0,2024-01-01,5,年数总和法,0\nFA-005,12000,0.05,2019-01-01,5,直线法,11400\nFA-006,,0.05,2024-01-01,5,直线法,0\nFA-007,50000,0.05,待确认,5,直线法,0', ''],
+    sample: ['记-001,600\n记-002,1500\n记-003,2800\n记-004,5200\n记-005,9800\n记-006,18000\n记-007,32000\n记-008,150000\n记-009,600\n记-010,2800\n记-011,9800\n记-012,18000', '']
   };
   function syncMode() {
     var mode = M ? M.value : 'tie';
     var bw = document.getElementById('demoBWrap'), ao = document.getElementById('demoAgOpts'), hint = document.getElementById('demoHint');
-    var ag = mode === 'aging';
-    if (bw) bw.style.display = ag ? 'none' : '';
+    var de = document.getElementById('demoDeOpts'), sp = document.getElementById('demoSpOpts'), tw = document.getElementById('demoTolWrap');
+    var ag = mode === 'aging', dp = mode === 'depr', sm = mode === 'sample';
+    if (bw) bw.style.display = (ag || dp || sm) ? 'none' : '';
     if (ao) ao.style.display = ag ? '' : 'none';
+    if (de) de.style.display = dp ? '' : 'none';
+    if (sp) sp.style.display = sm ? '' : 'none';
+    if (tw) tw.style.display = sm ? 'none' : '';
     var la = A.parentNode.querySelector('label');
-    if (la) la.textContent = ag ? '往来明细（单位,发生日期,金额）' : '表 A（如：账面）';
+    if (la) la.textContent = ag ? '往来明细（单位,发生日期,金额）' : (dp ? '固定资产卡片（编号,原值,残值率,启用日期,年限,方法,已提折旧）' : (sm ? '抽样总体（凭证号,金额）' : '表 A（如：账面）'));
     if (hint) hint.textContent = ag
       ? '账龄示例：甲 3 笔（含 1 笔收回 -4000）、乙/丁/戊各 1 笔，另含单位空与日期「待确认」两行脏数据；勾 FIFO 看收回冲最早账龄'
-      : '两表示例：P002 差 0.50、P004 仅 A、P005 仅 B；银行示例：四类未达账项各 1 笔（金额正=收、负=付）';
+      : (dp ? '折旧示例：5 项有效资产（直线/双倍余额/年数总和，含 1 项已提足）+ 2 行脏数据（原值空 / 日期「待确认」）；基准日 2026-12-27，预期测算累计 234383.33、账面 45600、差异 188783.33'
+      : (sm ? '选样示例：12 笔凭证，其中记-008 金额 150000（大于抽样间隔）用于演示 PPS 必选；改方法/样本量/种子看结果变化'
+      : '两表示例：P002 差 0.50、P004 仅 A、P005 仅 B；银行示例：四类未达账项各 1 笔（金额正=收、负=付）'));
   }
   function loadSample() { var s = SAMPLE[M ? M.value : 'tie']; A.value = s[0]; B.value = s[1]; syncMode(); }
   if (M) M.addEventListener('change', function () { loadSample(); run(); });
   var fifoEl2 = document.getElementById('demoFifo'), asOfEl2 = document.getElementById('demoAsOf');
   if (fifoEl2) fifoEl2.addEventListener('change', function () { if (M && M.value === 'aging') run(); });
   if (asOfEl2) asOfEl2.addEventListener('change', function () { if (M && M.value === 'aging') run(); });
+  var deAsOf = document.getElementById('demoDeAsOf'), deMethod = document.getElementById('demoDeMethod');
+  if (deAsOf) deAsOf.addEventListener('change', function () { if (M && M.value === 'depr') run(); });
+  if (deMethod) deMethod.addEventListener('change', function () { if (M && M.value === 'depr') run(); });
+  var spM = document.getElementById('demoSpMethod'), spN = document.getElementById('demoSpN'), spS = document.getElementById('demoSpSeed');
+  function spChange() { if (M && M.value === 'sample') run(); }
+  if (spM) spM.addEventListener('change', spChange);
+  if (spN) spN.addEventListener('change', spChange);
+  if (spS) spS.addEventListener('change', spChange);
   R.addEventListener('click', run);
-  if (/[?&]demo=3/.test(location.search)) { if (M) M.value = 'aging'; loadSample(); run(); }
+  if (/[?&]demo=5/.test(location.search)) { if (M) M.value = 'sample'; loadSample(); run(); }
+  else if (/[?&]demo=4/.test(location.search)) { if (M) M.value = 'depr'; loadSample(); run(); }
+  else if (/[?&]demo=3/.test(location.search)) { if (M) M.value = 'aging'; loadSample(); run(); }
   else if (/[?&]demo=2/.test(location.search)) { if (M) M.value = 'bank'; loadSample(); run(); }
   else if (/[?&]demo=1/.test(location.search)) run();
   else syncMode();
